@@ -30,7 +30,7 @@ export async function unbind(id: string) {
  * @param target e.g. 255.255.255.255:8080
  * @param message A string or a uint8 array
  */
-export async function send(id: string, target: string, message: string | number[]) {
+export async function send(id: string, target: string, message: string | Uint8Array) {
   await invoke('plugin:udp|send', {
     id,
     target,
@@ -41,7 +41,7 @@ export async function send(id: string, target: string, message: string | number[
 export interface Payload {
   id: string;
   addr: string;
-  data: number[];
+  data: Uint8Array;
 }
 
 export function listen(handler: EventCallback<Payload>, options?: Options) {
